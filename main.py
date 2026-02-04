@@ -5,6 +5,7 @@ from logger import log_state, log_event
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -30,6 +31,12 @@ def main():
     #set container attributes for Asteroid and AsteroidField
     Asteroid.containers = (updatable, drawable, asteroids)
     AsteroidField.containers = (updatable)
+
+    #define shots group
+    shots = pygame.sprite.Group()
+    
+    #set container attributes for Shot
+    Shot.containers = (updatable, drawable, shots)
 
     #instantiate game objects: asteroid field and player
     field = AsteroidField()                                
